@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - Logto Experience</title>
+    <link rel="icon" href="./favicon.ico" />
+    <style>
+      /* Critical CSS to prevent FOUC */
+      body { margin: 0; padding: 0; }
+      .app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100vw;
+      }
+    </style>
+    <script type="module" src="src/sign-in.ts"></script>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div class="app">
+      <form>
+        <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
+        <h1>Sign In</h1>
+        <div class="input-field">
+          <label for="username">Username</label>
+          <input type="text" name="username" required />
+        </div>
+        <div class="input-field">
+          <label for="password">Password</label>
+          <input type="password" name="password" required />
+        </div>
+        <button class="submit-button" type="submit">
+          <span>Sign in</span>
+          <div class="spinner"></div>
+        </button>
+        <p class="switch-link">
+          Don't have an account? <a href="./sign-up.html">Sign up</a>
+        </p>
+      </form>
+      <div class="error-message hidden"></div>
+    </div>
+  </body>
+</html>

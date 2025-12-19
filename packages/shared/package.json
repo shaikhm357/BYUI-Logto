@@ -10,14 +10,14 @@
       "import": "./lib/index.js"
     },
     "./api": {
-      "default": "./src/experience-api.js",
-      "types": "./src/experience-api.d.ts",
-      "import": "./src/experience-api.js"
+      "types": "./lib/experience-api.d.ts",
+      "import": "./lib/experience-api.js",
+      "default": "./lib/experience-api.js"
     },
     "./utils": {
-      "default": "./src/utils.js",
-      "types": "./src/utils.d.ts",
-      "import": "./src/utils.js"
+      "types": "./lib/utils.d.ts",
+      "import": "./lib/utils.js",
+      "default": "./lib/utils.js"
     },
     "./assets/*": "./assets/*",
     "./scss/*": "./scss/*"
