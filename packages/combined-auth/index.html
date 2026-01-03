@@ -3,18 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign In - Logto Experience</title>
+    <title>Login - Logto Experience</title>
     <link rel="icon" href="./favicon.ico" />
     <style>
       /* Critical CSS to prevent FOUC */
       body { margin: 0; padding: 0; }
-      .app {
+      .auth-layout {
         display: flex;
-        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+      }
+      .auth-carousel {
+        flex: 1;
+        background: linear-gradient(180deg, #050E3C 0%, #9EA4AC 100%);
+      }
+      .auth-form-section {
+        flex: 1;
+        display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 100vh;
-        width: 100vw;
+      }
+      @media (max-width: 900px) {
+        .auth-carousel { display: none; }
       }
     </style>
     <script type="module" src="src/sign-in.ts"></script>
@@ -22,27 +32,235 @@
 
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div class="app">
-      <form>
-        <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
-        <h1>Sign In</h1>
-        <div class="input-field">
-          <label for="username">Username</label>
-          <input type="text" name="username" required />
+
+    <div class="auth-layout">
+      <!-- Left side - Carousel -->
+      <div class="auth-carousel">
+        <div class="carousel-content">
+          <div class="carousel-slides" id="carousel-slides">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Secure Authentication</h2>
+              <p class="carousel-description">Your security is our priority. We use industry-leading encryption and multi-factor authentication to keep your account safe.</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Lightning Fast</h2>
+              <p class="carousel-description">Experience seamless sign-in with our optimized authentication flow. Get access to your account in seconds.</p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Global Access</h2>
+              <p class="carousel-description">Access your account from anywhere in the world. Our infrastructure ensures reliable connectivity across all regions.</p>
+            </div>
+          </div>
+          <div class="carousel-indicators" id="carousel-indicators">
+            <button class="carousel-indicator active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-indicator" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-indicator" data-slide="2" aria-label="Slide 3"></button>
+          </div>
         </div>
-        <div class="input-field">
-          <label for="password">Password</label>
-          <input type="password" name="password" required />
+      </div>
+
+      <!-- Right side - Login Form -->
+      <div class="auth-form-section">
+        <div class="auth-form-container">
+          <form>
+            <button type="button" class="back-button hidden" id="back-button">
+              ← Back
+            </button>
+            <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
+            <h1 class="form-title">Login</h1>
+            <p class="form-subtitle" id="form-subtitle">Welcome back, enter your mobile number to login</p>
+
+            <!-- Step 1: Identifier input (phone or email) -->
+            <div id="identifier-step">
+              <div class="input-field">
+                <label for="identifier" id="identifier-label">Mobile Number</label>
+                <div class="input-with-icon">
+                  <span class="input-icon" id="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <input type="tel" name="identifier" id="identifier-input" placeholder="+91" />
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Step 2: Auth method selection -->
+            <div id="method-step" class="hidden">
+              <p class="description">How would you like to verify your identity?</p>
+              <div class="auth-method-options">
+                <button type="button" class="auth-method-option" id="method-password">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </span>
+                  <span class="method-text">
+                    <span class="method-title">Password</span>
+                    <span class="method-desc">Sign in with your password</span>
+                  </span>
+                </button>
+                <button type="button" class="auth-method-option" id="method-otp">
+                  <span class="method-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <span class="method-text">
+                    <span class="method-title">Verification Code</span>
+                    <span class="method-desc">Get a code via SMS/Email</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Password input -->
+            <div id="password-step" class="hidden">
+              <div class="input-field">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </span>
+                  <input type="password" name="password" id="password-input" placeholder="Enter your password" />
+                </div>
+              </div>
+              <p class="forgot-password-link">
+                <a href="./forgot-password.html">Forgot password?</a>
+              </p>
+            </div>
+
+            <!-- Step 4: OTP verification -->
+            <div id="otp-step" class="hidden">
+              <p class="description">A verification code has been sent to <span id="identifier-display"></span></p>
+              <div class="input-field">
+                <label for="verification-code">Verification Code</label>
+                <div class="input-with-icon">
+                  <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </span>
+                  <input type="text" name="verification-code" autocomplete="one-time-code" placeholder="Enter code" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: New user password -->
+            <div id="new-user-password-step" class="hidden">
+              <p class="description">Create a password to complete your registration.</p>
+              <div class="input-field">
+                <label for="new-password">Password</label>
+                <input type="password" name="new-password" placeholder="Create a password" />
+              </div>
+              <div class="input-field">
+                <label for="confirm-new-password">Confirm Password</label>
+                <input type="password" name="confirm-new-password" placeholder="Confirm your password" />
+              </div>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span id="submit-text">Next</span>
+              <div class="spinner"></div>
+            </button>
+
+            <button id="resend-button" class="resend-button button hidden" type="button">
+              <span>Resend code</span>
+            </button>
+
+            <!-- OR divider and alternative login -->
+            <div id="switch-method-section">
+              <div class="divider">
+                <span>OR</span>
+              </div>
+
+              <button type="button" class="secondary-button" id="switch-method-button">
+                <span class="button-icon" id="switch-method-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </span>
+                <span id="switch-method-text">Login with Email</span>
+              </button>
+            </div>
+
+            <p class="switch-link">
+              New to our platform? <a href="./sign-up.html">Sign Up <span class="arrow">→</span></a>
+            </p>
+          </form>
+          <div class="error-message hidden"></div>
         </div>
-        <button class="submit-button" type="submit">
-          <span>Sign in</span>
-          <div class="spinner"></div>
-        </button>
-        <p class="switch-link">
-          Don't have an account? <a href="./sign-up.html">Sign up</a>
-        </p>
-      </form>
-      <div class="error-message hidden"></div>
+      </div>
     </div>
+
+    <script>
+      // Carousel auto-rotation
+      (function() {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        let currentSlide = 0;
+        let intervalId;
+
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+          });
+          indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+          });
+          currentSlide = index;
+        }
+
+        function nextSlide() {
+          showSlide((currentSlide + 1) % slides.length);
+        }
+
+        function startAutoRotate() {
+          intervalId = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoRotate() {
+          clearInterval(intervalId);
+        }
+
+        // Click handlers for indicators
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener('click', () => {
+            stopAutoRotate();
+            showSlide(index);
+            startAutoRotate();
+          });
+        });
+
+        // Start auto-rotation
+        startAutoRotate();
+      })();
+    </script>
   </body>
 </html>

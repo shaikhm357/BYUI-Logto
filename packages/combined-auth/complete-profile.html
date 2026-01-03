@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete Profile - Logto Experience</title>
+    <link rel="icon" href="./favicon.ico" />
+    <style>
+      /* Critical CSS to prevent FOUC */
+      body { margin: 0; padding: 0; }
+      .auth-layout {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+      }
+      .auth-carousel {
+        flex: 1;
+        background: linear-gradient(180deg, #050E3C 0%, #9EA4AC 100%);
+      }
+      .auth-form-section {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @media (max-width: 900px) {
+        .auth-carousel { display: none; }
+      }
+    </style>
+    <script type="module" src="src/complete-profile.ts"></script>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <div class="auth-layout">
+      <!-- Left side - Carousel -->
+      <div class="auth-carousel">
+        <div class="carousel-content">
+          <div class="carousel-slides" id="carousel-slides">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Complete Your Profile</h2>
+              <p class="carousel-description">Just a few more details to finish setting up your account and get started.</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Secure Access</h2>
+              <p class="carousel-description">Create a strong password to protect your account and keep your data safe.</p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">You're Almost Done</h2>
+              <p class="carousel-description">Complete the form below and you'll be ready to start using your new account.</p>
+            </div>
+          </div>
+          <div class="carousel-indicators" id="carousel-indicators">
+            <button class="carousel-indicator active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-indicator" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-indicator" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side - Profile Form -->
+      <div class="auth-form-section">
+        <div class="auth-form-container">
+          <form>
+            <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
+            <h1>Complete your profile</h1>
+            <p class="description">Please provide the following information to finish setting up your account.</p>
+
+            <div id="password-fields" class="profile-fields hidden">
+              <div class="input-field">
+                <label for="password">Password</label>
+                <input type="password" name="password" />
+              </div>
+              <div class="input-field">
+                <label for="confirm-password">Confirm password</label>
+                <input type="password" name="confirm-password" />
+              </div>
+            </div>
+
+            <div id="phone-fields" class="profile-fields hidden">
+              <div class="input-field">
+                <label for="phone">Phone number</label>
+                <input type="tel" name="phone" placeholder="+1234567890" />
+              </div>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span>Complete sign up</span>
+              <div class="spinner"></div>
+            </button>
+          </form>
+          <div class="error-message hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Carousel auto-rotation
+      (function() {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        let currentSlide = 0;
+        let intervalId;
+
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+          });
+          indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+          });
+          currentSlide = index;
+        }
+
+        function nextSlide() {
+          showSlide((currentSlide + 1) % slides.length);
+        }
+
+        function startAutoRotate() {
+          intervalId = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoRotate() {
+          clearInterval(intervalId);
+        }
+
+        // Click handlers for indicators
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener('click', () => {
+            stopAutoRotate();
+            showSlide(index);
+            startAutoRotate();
+          });
+        });
+
+        // Start auto-rotation
+        startAutoRotate();
+      })();
+    </script>
+  </body>
+</html>

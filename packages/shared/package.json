@@ -19,6 +19,11 @@
       "import": "./lib/utils.js",
       "default": "./lib/utils.js"
     },
+    "./sign-in-experience": {
+      "types": "./lib/sign-in-experience.d.ts",
+      "import": "./lib/sign-in-experience.js",
+      "default": "./lib/sign-in-experience.js"
+    },
     "./assets/*": "./assets/*",
     "./scss/*": "./scss/*"
   },

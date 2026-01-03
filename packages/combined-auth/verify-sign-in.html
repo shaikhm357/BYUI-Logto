@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify - Sign In - Logto Experience</title>
+    <link rel="icon" href="./favicon.ico" />
+    <style>
+      /* Critical CSS to prevent FOUC */
+      body { margin: 0; padding: 0; }
+      .auth-layout {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+      }
+      .auth-carousel {
+        flex: 1;
+        background: linear-gradient(180deg, #050E3C 0%, #9EA4AC 100%);
+      }
+      .auth-form-section {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @media (max-width: 900px) {
+        .auth-carousel { display: none; }
+      }
+    </style>
+    <script type="module" src="src/verify-sign-in.ts"></script>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <div class="auth-layout">
+      <!-- Left side - Carousel -->
+      <div class="auth-carousel">
+        <div class="carousel-content">
+          <div class="carousel-slides" id="carousel-slides">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Secure Verification</h2>
+              <p class="carousel-description">We've sent a one-time code to verify your identity. This extra step keeps your account protected.</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Quick Access</h2>
+              <p class="carousel-description">Enter the verification code to securely access your account. The code expires in a few minutes.</p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <div class="carousel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <h2 class="carousel-title">Check Your Email</h2>
+              <p class="carousel-description">Didn't receive the code? Check your spam folder or request a new code below.</p>
+            </div>
+          </div>
+          <div class="carousel-indicators" id="carousel-indicators">
+            <button class="carousel-indicator active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="carousel-indicator" data-slide="1" aria-label="Slide 2"></button>
+            <button class="carousel-indicator" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side - Verification Form -->
+      <div class="auth-form-section">
+        <div class="auth-form-container">
+          <form>
+            <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
+            <h1>Enter verification code</h1>
+            <p class="description">A verification code has been sent to <span id="email-display"></span></p>
+            <div class="input-field">
+              <label for="verification-code">Verification code</label>
+              <input type="text" name="verification-code" required autocomplete="one-time-code" />
+            </div>
+            <button class="submit-button" type="submit">
+              <span>Verify and sign in</span>
+              <div class="spinner"></div>
+            </button>
+            <button class="resend-button button" type="button">
+              <span>Resend code</span>
+            </button>
+            <p class="switch-link">
+              <a href="./index.html">Back to sign in</a>
+            </p>
+          </form>
+          <div class="error-message hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Carousel auto-rotation
+      (function() {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        let currentSlide = 0;
+        let intervalId;
+
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+          });
+          indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+          });
+          currentSlide = index;
+        }
+
+        function nextSlide() {
+          showSlide((currentSlide + 1) % slides.length);
+        }
+
+        function startAutoRotate() {
+          intervalId = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoRotate() {
+          clearInterval(intervalId);
+        }
+
+        // Click handlers for indicators
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener('click', () => {
+            stopAutoRotate();
+            showSlide(index);
+            startAutoRotate();
+          });
+        });
+
+        // Start auto-rotation
+        startAutoRotate();
+      })();
+    </script>
+  </body>
+</html>
